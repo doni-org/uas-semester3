@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Martabak Manis - Rasa Premium, Harga Bersahabat</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Fredoka+One&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Feather Icons -->
+    <script src="https://unpkg.com/feather-icons"></script>
+
+    <!-- My Style -->
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="icon" href="img/favicon.png" type="image/x-icon" />
+  </head>
+
+  <body>
+    <!-- Loading Screen -->
+    <div class="loading-screen">
+      <div class="loader">
+        <div class="martabak-loader">
+          <div class="martabak-top"></div>
+          <div class="martabak-bottom"></div>
+        </div>
+        <p>Memuat kelezatan...</p>
+      </div>
+    </div>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop">
+      <i data-feather="chevron-up"></i>
+    </button>
+
+    <!-- Notification Toast -->
+    <div class="toast" id="notificationToast">
+      <div class="toast-content">
+        <i data-feather="check-circle" class="toast-icon"></i>
+        <span class="toast-message">Item telah ditambahkan ke keranjang!</span>
+      </div>
+    </div>
+
+    <!-- Navbar start -->
+    <nav class="navbar">
+      <a href="#" class="navbar-logo">
+        <div class="logo-container">
+          <div class="logo-icon">🍰</div>
+          <span>Martabak<span class="logo-highlight">Manis</span></span>
+        </div>
+      </a>
+
+      <div class="navbar-nav">
+        <a href="#home" class="nav-link">
+          <i data-feather="home" class="nav-icon"></i>
+          <span>Home</span>
+        </a>
+        <a href="#about" class="nav-link">
+          <i data-feather="info" class="nav-icon"></i>
+          <span>Tentang Kami</span>
+        </a>
+        <a href="#menu" class="nav-link">
+          <i data-feather="coffee" class="nav-icon"></i>
+          <span>Menu</span>
+        </a>
+        <a href="#products" class="nav-link">
+          <i data-feather="star" class="nav-icon"></i>
+          <span>Produk</span>
+        </a>
+        <a href="#testimonials" class="nav-link">
+          <i data-feather="message-square" class="nav-icon"></i>
+          <span>Testimoni</span>
+        </a>
+        <a href="#contact" class="nav-link">
+          <i data-feather="phone" class="nav-icon"></i>
+          <span>Kontak</span>
+        </a>
+      </div>
+
+      <div class="navbar-extra">
+        <a
+          href="#"
+          id="search-button"
+          class="nav-extra-btn"
+          data-tooltip="Cari produk"
+        >
+          <i data-feather="search"></i>
+        </a>
+        <a
+          href="#"
+          id="shopping-cart-button"
+          class="nav-extra-btn"
+          data-tooltip="Keranjang"
+        >
+          <i data-feather="shopping-cart"></i>
+          <span class="cart-count">0</span>
+        </a>
+        <a
+          href="#"
+          id="theme-toggle"
+          class="nav-extra-btn"
+          data-tooltip="Ganti tema"
+        >
+          <i data-feather="moon"></i>
+        </a>
+        <a href="#" id="hamburger-menu" class="nav-extra-btn">
+          <i data-feather="menu"></i>
+        </a>
+      </div>
+
+      <!-- Search Form start -->
+      <div class="search-form">
+        <div class="search-container">
+          <input
+            type="search"
+            id="search-box"
+            placeholder="Cari martabak favoritmu..."
+            autocomplete="off"
+          />
+          <button type="submit" class="search-btn">
+            <i data-feather="search"></i>
+          </button>
+          <div class="search-suggestions">
+            <div class="suggestion-item" data-search="coklat">
+              Martabak Coklat
+            </div>
+            <div class="suggestion-item" data-search="keju">M</div>
+            <div class="suggestion-item" data-search="pandan">
+              Martabak Pandan
+            </div>
+            <div class="suggestion-item" data-search="red velvet">
+              Red Velvet
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Search Form end -->
+
+      <!-- Shopping Cart start -->
+      <div class="shopping-cart">
+        <div class="cart-header">
+          <h3><i data-feather="shopping-cart"></i> Keranjang Belanja</h3>
+          <span class="cart-total">Total: IDR 0</span>
+        </div>
+        <div class="cart-items">
+          <!-- Cart items will be dynamically added here -->
+        </div>
+        <div class="cart-footer">
+          <button class="btn btn-clear-cart">
+            <i data-feather="trash-2"></i> Kosongkan
+          </button>
+          <button class="btn btn-checkout">
+            Checkout <i data-feather="arrow-right"></i>
+          </button>
+        </div>
+        <div class="cart-empty">
+          <i data-feather="shopping-bag"></i>
+          <p>Keranjang belanja masih kosong</p>
+        </div>
+      </div>
+      <!-- Shopping Cart end -->
+    </nav>
+    <!-- Navbar end -->
+
+    <!-- Hero Section start -->
+    <section class="hero" id="home">
+      <div class="hero-background">
+        <div class="floating-toppings">
+          <div class="topping chocolate">🍫</div>
+          <div class="topping cheese">🧀</div>
+          <div class="topping nut">🥜</div>
+          <div class="topping sesame">⚫</div>
+        </div>
+      </div>
+      <div class="mask-container">
+        <main class="content">
+          <h1 class="hero-title">
+            <span class="hero-text-line">Rasa yang Membuat</span>
+            <span class="hero-text-line"
+              >Anda <span class="hero-highlight">Jatuh Cinta</span></span
+            >
+          </h1>
+          <p class="hero-subtitle">
+            Martabak premium dengan bahan pilihan, dipanggang dengan sempurna,
+            dan dihias dengan topping melimpah.
+          </p>
+          <div class="hero-buttons">
+            <a href="#menu" class="btn btn-primary">
+              <i data-feather="shopping-bag"></i> Pesan Sekarang
+            </a>
+            <a href="#products" class="btn btn-secondary">
+              <i data-feather="play-circle"></i> Lihat Video
+            </a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat">
+              <span class="stat-number" data-count="5000">0</span>
+              <span class="stat-label">Pelanggan Puas</span>
+            </div>
+            <div class="stat">
+              <span class="stat-number" data-count="50">0</span>
+              <span class="stat-label">Varian Rasa</span>
+            </div>
+            <div class="stat">
+              <span class="stat-number" data-count="100">0</span>
+              <span class="stat-label">Gerai</span>
+            </div>
+          </div>
+        </main>
+      </div>
+      <a href="#about" class="scroll-indicator">
+        <i data-feather="chevron-down"></i>
+      </a>
+    </section>
+    <!-- Hero Section end -->
+
+    <!-- About Section start -->
+    <section id="about" class="about">
+      <div class="section-header">
+        <h2 class="section-title"><span>Tentang</span> Kami</h2>
+        <p class="section-subtitle">Cerita dibalik kelezatan setiap gigitan</p>
+        <div class="section-decoration">
+          <div class="decoration-line"></div>
+          <div class="decoration-icon">🍰</div>
+          <div class="decoration-line"></div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="about-img">
+          <div class="image-container">
+            <img
+              src="img/tentang-kami.jpg"
+              alt="Tentang Kami"
+              class="main-image"
+            />
+            <div class="image-badge">
+              <i data-feather="award"></i>
+              <span>Terbaik Sejak 2010</span>
+            </div>
+          </div>
+        </div>
+        <div class="content">
+          <h3 class="about-title">Kenapa memilih Martabak kami?</h3>
+          <p class="about-description">
+            Martabak Kami bukan sekadar makanan, tapi pengalaman rasa yang tak
+            terlupakan. Setiap adonan dibuat dengan teliti menggunakan bahan
+            premium pilihan, dipanggang dengan teknik khusus untuk menghasilkan
+            tekstur yang sempurna - renyah di luar, lembut di dalam.
+          </p>
+          <div class="features">
+            <div class="feature">
+              <i data-feather="check-circle" class="feature-icon"></i>
+              <div class="feature-content">
+                <h4>Bahan Premium</h4>
+                <p>Menggunakan bahan terbaik tanpa pengawet</p>
+              </div>
+            </div>
+            <div class="feature">
+              <i data-feather="clock" class="feature-icon"></i>
+              <div class="feature-content">
+                <h4>Fresh Daily</h4>
+                <p>Dibuat fresh setiap hari, tidak disimpan lama</p>
+              </div>
+            </div>
+            <div class="feature">
+              <i data-feather="users" class="feature-icon"></i>
+              <div class="feature-content">
+                <h4>Ramah Keluarga</h4>
+                <p>Cocok untuk semua usia, dari anak hingga dewasa</p>
+              </div>
+            </div>
+          </div>
+          <a href="#contact" class="btn btn-outline">
+            <i data-feather="phone"></i> Hubungi Kami
+          </a>
+        </div>
+      </div>
+    </section>
+    <!-- About Section end -->
+
+    <!-- Menu Section start -->
+    <section id="menu" class="menu">
+      <div class="section-header">
+        <h2 class="section-title"><span>Menu</span> Kami</h2>
+        <p class="section-subtitle">Pilih dari berbagai varian rasa spesial</p>
+        <div class="menu-filters">
+          <button class="filter-btn active" data-filter="all">Semua</button>
+          <button class="filter-btn" data-filter="best">Terlaris</button>
+          <button class="filter-btn" data-filter="new">Terbaru</button>
+          <button class="filter-btn" data-filter="discount">Promo</button>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="menu-card" data-category="best">
+          <div class="card-badge best-seller">Terlaris</div>
+          <div class="menu-card-img-container">
+            <img
+              src="img/menu/1.jpg"
+              alt="pandan coklat"
+              class="menu-card-img"
+            />
+            <div class="menu-card-overlay">
+              <button class="btn-quick-view" data-item="1">
+                <i data-feather="eye"></i>
+              </button>
+            </div>
+          </div>
+          <div class="menu-card-content">
+            <h3 class="menu-card-title">Pandan Coklat</h3>
+            <p class="menu-card-description">
+              Perpaduan wangi pandan dan lelehan coklat premium
+            </p>
+            <div class="menu-card-footer">
+              <span class="menu-card-price">IDR 30K</span>
+              <button class="btn-add-to-cart" data-item="1">
+                <i data-feather="shopping-cart"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-category="new discount">
+          <div class="card-badge new">Baru!</div>
+          <div class="card-badge discount">-20%</div>
+          <div class="menu-card-img-container">
+            <img
+              src="img/menu/2.jpg"
+              alt="martabak mix"
+              class="menu-card-img"
+            />
+            <div class="menu-card-overlay">
+              <button class="btn-quick-view" data-item="2">
+                <i data-feather="eye"></i>
+              </button>
+            </div>
+          </div>
+          <div class="menu-card-content">
+            <h3 class="menu-card-title">Martabak Mix Supreme</h3>
+            <p class="menu-card-description">
+              Keju, coklat, kacang, dan meses dalam satu gigitan
+            </p>
+            <div class="menu-card-footer">
+              <div class="price-container">
+                <span class="menu-card-price">IDR 40K</span>
+                <span class="menu-card-price-old">IDR 50K</span>
+              </div>
+              <button class="btn-add-to-cart" data-item="2">
+                <i data-feather="shopping-cart"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-category="best">
+          <div class="card-badge best-seller">Terlaris</div>
+          <div class="menu-card-img-container">
+            <img
+              src="img/menu/3.jpg"
+              alt="original kacang"
+              class="menu-card-img"
+            />
+            <div class="menu-card-overlay">
+              <button class="btn-quick-view" data-item="3">
+                <i data-feather="eye"></i>
+              </button>
+            </div>
+          </div>
+          <div class="menu-card-content">
+            <h3 class="menu-card-title">Original Kacang</h3>
+            <p class="menu-card-description">
+              Klasik dengan kacang tanah gurih berlimpah
+            </p>
+            <div class="menu-card-footer">
+              <span class="menu-card-price">IDR 35K</span>
+              <button class="btn-add-to-cart" data-item="3">
+                <i data-feather="shopping-cart"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-category="new">
+          <div class="card-badge new">Baru!</div>
+          <div class="menu-card-img-container">
+            <img src="img/menu/4.jpg" alt="Red velvet" class="menu-card-img" />
+            <div class="menu-card-overlay">
+              <button class="btn-quick-view" data-item="4">
+                <i data-feather="eye"></i>
+              </button>
+            </div>
+          </div>
+          <div class="menu-card-content">
+            <h3 class="menu-card-title">Red Velvet Cheese</h3>
+            <p class="menu-card-description">
+              Red velvet dengan keju mozzarella melt
+            </p>
+            <div class="menu-card-footer">
+              <span class="menu-card-price">IDR 45K</span>
+              <button class="btn-add-to-cart" data-item="4">
+                <i data-feather="shopping-cart"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-category="discount">
+          <div class="card-badge discount">-15%</div>
+          <div class="menu-card-img-container">
+            <img src="img/menu/5.jpg" alt="original" class="menu-card-img" />
+            <div class="menu-card-overlay">
+              <button class="btn-quick-view" data-item="5">
+                <i data-feather="eye"></i>
+              </button>
+            </div>
+          </div>
+          <div class="menu-card-content">
+            <h3 class="menu-card-title">Original Classic</h3>
+            <p class="menu-card-description">
+              Rasa original yang selalu bikin kangen
+            </p>
+            <div class="menu-card-footer">
+              <div class="price-container">
+                <span class="menu-card-price">IDR 15K</span>
+                <span class="menu-card-price-old">IDR 18K</span>
+              </div>
+              <button class="btn-add-to-cart" data-item="5">
+                <i data-feather="shopping-cart"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-category="discount">
+          <div class="card-badge discount">-10%</div>
+          <div class="menu-card-img-container">
+            <img
+              src="img/menu/6.jpg"
+              alt="original mini"
+              class="menu-card-img"
+            />
+            <div class="menu-card-overlay">
+              <button class="btn-quick-view" data-item="6">
+                <i data-feather="eye"></i>
+              </button>
+            </div>
+          </div>
+          <div class="menu-card-content">
+            <h3 class="menu-card-title">Original Mini</h3>
+            <p class="menu-card-description">
+              Ukuran kecil, rasa tetap maksimal
+            </p>
+            <div class="menu-card-footer">
+              <div class="price-container">
+                <span class="menu-card-price">IDR 11K</span>
+                <span class="menu-card-price-old">IDR 12K</span>
+              </div>
+              <button class="btn-add-to-cart" data-item="6">
+                <i data-feather="shopping-cart"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Menu Section end -->
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials">
+      <div class="section-header">
+        <h2 class="section-title"><span>Testimoni</span> Pelanggan</h2>
+        <p class="section-subtitle">Apa kata mereka tentang Martabak Kami</p>
+      </div>
+
+      <div class="testimonials-container">
+        <div class="testimonial-card">
+          <div class="testimonial-header">
+            <img
+              src="https://i.pravatar.cc/100?img=1"
+              alt="Customer"
+              class="testimonial-avatar"
+            />
+            <div class="testimonial-info">
+              <h4>Budi Santoso</h4>
+              <div class="testimonial-stars">
+                <i data-feather="star" class="star-full"></i>
+                <i data-feather="star" class="star-full"></i>
+                <i data-feather="star" class="star-full"></i>
+                <i data-feather="star" class="star-full"></i>
+                <i data-feather="star" class="star-full"></i>
+              </div>
+            </div>
+          </div>
+          <p class="testimonial-text">
+            "Martabak terenak yang pernah saya coba! Teksturnya sempurna,
+            toppingnya melimpah. Sudah langganan 2 tahun!"
+          </p>
+          <span class="testimonial-date">2 hari yang lalu</span>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-header">
+            <img
+              src="https://i.pravatar.cc/100?img=2"
+              alt="Customer"
+              class="testimonial-avatar"
+            />
+            <div class="testimonial-info">
+              <h4>Alysya</h4>
+              <div class="testimonial-stars">
+                <i data-feather="star" class="star-full"></i>
+                <i data-feather="star" class="star-full"></i>
+                <i data-feather="star" class="star-full"></i>
+                <i data-feather="star" class="star-full"></i>
+                <i data-feather="star"></i>
+              </div>
+            </div>
+          </div>
+          <p class="testimonial-text">
+            "Red Velvet Cheesenya juara! Anak-anak sampai rebutan. Pelayanan
+            juga cepat dan ramah."
+          </p>
+          <span class="testimonial-date">1 minggu yang lalu</span>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-header">
+            <img
+              src="https://i.pravatar.cc/100?img=3"
+              alt="Customer"
+              class="testimonial-avatar"
+            />
+            <div class="testimonial-info">
+              <h4>Ahmad Rizki</h4>
+              <div class="testimonial-stars">
+                <i data-feather="star" class="star-full"></i>
+                <i data-feather="star" class="star-full"></i>
+                <i data-feather="star" class="star-full"></i>
+                <i data-feather="star" class="star-full"></i>
+                <i data-feather="star" class="star-full"></i>
+              </div>
+            </div>
+          </div>
+          <p class="testimonial-text">
+            "Setiap ada acara keluarga selalu pesan di sini. Kualitas terjaga,
+            harganya juga worth it!"
+          </p>
+          <span class="testimonial-date">3 hari yang lalu</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Products Section start -->
+    <section class="products" id="products">
+      <div class="section-header">
+        <h2 class="section-title"><span>Produk Unggulan</span> Kami</h2>
+        <p class="section-subtitle">Spesial untuk pecinta martabak sejati</p>
+      </div>
+
+      <div class="row">
+        <div class="product-card">
+          <div class="product-card-badge">
+            <span class="badge-hot">Hot!</span>
+          </div>
+          <div class="product-icons">
+            <a href="#" class="add-to-cart" data-product="1">
+              <i data-feather="shopping-cart"></i>
+            </a>
+            <a href="#" class="add-to-wishlist" data-product="1">
+              <i data-feather="heart"></i>
+            </a>
+            <a href="#" class="item-detail-button" data-product="1">
+              <i data-feather="eye"></i>
+            </a>
+          </div>
+          <div class="product-image">
+            <img src="img/products/1.jpg" alt="Martabak Coklat Lava" />
+            <div class="product-overlay">
+              <span class="overlay-text">Klik untuk detail</span>
+            </div>
+          </div>
+          <div class="product-content">
+            <h3>Martabak Coklat Lava</h3>
+            <p class="product-description">
+              Lelehan coklat premium yang melimpah di setiap gigitan
+            </p>
+            <div class="product-stars">
+              <i data-feather="star" class="star-full"></i>
+              <i data-feather="star" class="star-full"></i>
+              <i data-feather="star" class="star-full"></i>
+              <i data-feather="star" class="star-full"></i>
+              <i data-feather="star"></i>
+              <span class="rating-count">(128)</span>
+            </div>
+            <div class="product-price">IDR 30K <span>IDR 55K</span></div>
+            <button class="btn btn-block add-to-cart-btn" data-product="1">
+              <i data-feather="shopping-cart"></i> Tambah ke Keranjang
+            </button>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-card-badge">
+            <span class="badge-new">New!</span>
+          </div>
+          <div class="product-icons">
+            <a href="#" class="add-to-cart" data-product="2">
+              <i data-feather="shopping-cart"></i>
+            </a>
+            <a href="#" class="add-to-wishlist" data-product="2">
+              <i data-feather="heart"></i>
+            </a>
+            <a href="#" class="item-detail-button" data-product="2">
+              <i data-feather="eye"></i>
+            </a>
+          </div>
+          <div class="product-image">
+            <img src="img/products/2.jpg" alt="Martabak Mix Deluxe" />
+            <div class="product-overlay">
+              <span class="overlay-text">Klik untuk detail</span>
+            </div>
+          </div>
+          <div class="product-content">
+            <h3>Martabak Mix Deluxe</h3>
+            <p class="product-description">
+              Perpaduan sempurna keju, coklat, dan kacang
+            </p>
+            <div class="product-stars">
+              <i data-feather="star" class="star-full"></i>
+              <i data-feather="star" class="star-full"></i>
+              <i data-feather="star" class="star-full"></i>
+              <i data-feather="star" class="star-full"></i>
+              <i data-feather="star" class="star-full"></i>
+              <span class="rating-count">(95)</span>
+            </div>
+            <div class="product-price">IDR 40K <span>IDR 60K</span></div>
+            <button class="btn btn-block add-to-cart-btn" data-product="2">
+              <i data-feather="shopping-cart"></i> Tambah ke Keranjang
+            </button>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-card-badge">
+            <span class="badge-sale">Sale 30%</span>
+          </div>
+          <div class="product-icons">
+            <a href="#" class="add-to-cart" data-product="3">
+              <i data-feather="shopping-cart"></i>
+            </a>
+            <a href="#" class="add-to-wishlist" data-product="3">
+              <i data-feather="heart"></i>
+            </a>
+            <a href="#" class="item-detail-button" data-product="3">
+              <i data-feather="eye"></i>
+            </a>
+          </div>
+          <div class="product-image">
+            <img src="img/products/3.jpg" alt="Martabak Velvet Supreme" />
+            <div class="product-overlay">
+              <span class="overlay-text">Klik untuk detail</span>
+            </div>
+          </div>
+          <div class="product-content">
+            <h3>Martabak Velvet Supreme</h3>
+            <p class="product-description">
+              Red velvet premium dengan cream cheese spesial
+            </p>
+            <div class="product-stars">
+              <i data-feather="star" class="star-full"></i>
+              <i data-feather="star" class="star-full"></i>
+              <i data-feather="star" class="star-full"></i>
+              <i data-feather="star"></i>
+              <i data-feather="star"></i>
+              <span class="rating-count">(67)</span>
+            </div>
+            <div class="product-price">IDR 35K <span>IDR 50K</span></div>
+            <button class="btn btn-block add-to-cart-btn" data-product="3">
+              <i data-feather="shopping-cart"></i> Tambah ke Keranjang
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Products Section end -->
+
+    <!-- Contact Section start -->
+    <section id="contact" class="contact">
+      <div class="section-header">
+        <h2 class="section-title"><span>Kontak</span> Kami</h2>
+        <p class="section-subtitle">Pesan sekarang atau kunjungi gerai kami</p>
+      </div>
+
+      <div class="row">
+        <div class="contact-info">
+          <div class="info-card">
+            <i data-feather="map-pin"></i>
+            <div>
+              <h4>Alamat</h4>
+              <p>Jl. Martabak Manis No. 123, Bandung, Jawa Barat</p>
+            </div>
+          </div>
+          <div class="info-card">
+            <i data-feather="phone"></i>
+            <div>
+              <h4>Telepon</h4>
+              <p>(022) 1234-5678</p>
+              <p>0812-3456-7890</p>
+            </div>
+          </div>
+          <div class="info-card">
+            <i data-feather="clock"></i>
+            <div>
+              <h4>Jam Buka</h4>
+              <p>Setiap Hari: 10:00 - 22:00</p>
+              <p>Weekend: 09:00 - 23:00</p>
+            </div>
+          </div>
+          <div class="info-card">
+            <i data-feather="mail"></i>
+            <div>
+              <h4>Email</h4>
+              <p>info@martabakmanis.com</p>
+              <p>order@martabakmanis.com</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-form-container">
+          <form id="contact-form">
+            <h3>Kirim Pesan</h3>
+            <div class="input-group">
+              <i data-feather="user"></i>
+              <input type="text" placeholder="Nama Lengkap" required />
+            </div>
+            <div class="input-group">
+              <i data-feather="mail"></i>
+              <input type="email" placeholder="Email" required />
+            </div>
+            <div class="input-group">
+              <i data-feather="phone"></i>
+              <input type="tel" placeholder="No. WhatsApp" required />
+            </div>
+            <div class="input-group">
+              <i data-feather="message-square"></i>
+              <textarea
+                placeholder="Pesan Anda..."
+                rows="4"
+                required
+              ></textarea>
+            </div>
+            <div class="form-footer">
+              <div class="form-info">
+                <i data-feather="info"></i>
+                <span>Kami akan membalas dalam 1x24 jam</span>
+              </div>
+              <button type="submit" class="btn btn-primary">
+                <i data-feather="send"></i> Kirim Pesan
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="map-container">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3960.952614879123!2d107.61844647500972!3d-6.894490293104262!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e68e6398252477f%3A0x146a1f93d3e815b2!2sBandung%2C%20Bandung%20City%2C%20West%20Java!5e0!3m2!1sen!2sid!4v1672408575523!5m2!1sen!2sid"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          class="map"
+        ></iframe>
+      </div>
+    </section>
+    <!-- Contact Section end -->
+
+    <!-- Newsletter Section -->
+    <section class="newsletter">
+      <div class="newsletter-container">
+        <div class="newsletter-content">
+          <h3><i data-feather="bell"></i> Dapatkan Promo Spesial!</h3>
+          <p>
+            Berlangganan newsletter untuk mendapatkan diskon dan penawaran
+            terbaru
+          </p>
+        </div>
+        <form class="newsletter-form">
+          <input type="email" placeholder="Masukkan email Anda" required />
+          <button type="submit" class="btn btn-primary">
+            <i data-feather="send"></i> Berlangganan
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Footer start -->
+    <footer>
+      <div class="footer-content">
+        <div class="footer-section">
+          <div class="footer-logo">
+            <div class="logo-icon">🍰</div>
+            <span>Martabak<span class="logo-highlight">Manis</span></span>
+          </div>
+          <p>Rasa premium, harga bersahabat. Martabak terbaik sejak 2010.</p>
+          <div class="footer-socials">
+            <a href="#" class="social-icon">
+              <i data-feather="instagram"></i>
+            </a>
+            <a href="#" class="social-icon">
+              <i data-feather="facebook"></i>
+            </a>
+            <a href="#" class="social-icon">
+              <i data-feather="twitter"></i>
+            </a>
+            <a href="#" class="social-icon">
+              <i data-feather="youtube"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-section">
+          <h4>Menu Cepat</h4>
+          <a href="#home">Beranda</a>
+          <a href="#menu">Menu</a>
+          <a href="#products">Produk</a>
+          <a href="#about">Tentang Kami</a>
+          <a href="#contact">Kontak</a>
+        </div>
+
+        <div class="footer-section">
+          <h4>Layanan</h4>
+          <a href="#">Pesan Antar</a>
+          <a href="#">Catering</a>
+          <a href="#">Reservasi</a>
+          <a href="#">Waralaba</a>
+          <a href="#">Karir</a>
+        </div>
+
+        <div class="footer-section">
+          <h4>Kontak</h4>
+          <p><i data-feather="map-pin"></i> Bandung, Jawa Barat</p>
+          <p><i data-feather="phone"></i> (022) 1234-5678</p>
+          <p><i data-feather="mail"></i> info@martabakmanis.com</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="payment-methods">
+          <span>Metode Pembayaran:</span>
+          <div class="payment-icons">
+            <span class="payment-icon">💳</span>
+            <span class="payment-icon">🏦</span>
+            <span class="payment-icon">📱</span>
+            <span class="payment-icon">💰</span>
+          </div>
+        </div>
+        <div class="copyright">
+          <p>&copy; 2023 MartabakManis. All rights reserved.</p>
+          <p>
+            Created with <i data-feather="heart" class="heart-icon"></i> by
+            firdaus ramadhani riadi
+          </p>
+        </div>
+      </div>
+    </footer>
+    <!-- Footer end -->
+
+    <!-- Modal Box Item Detail start -->
+    <div class="modal" id="item-detail-modal">
+      <div class="modal-container">
+        <a href="#" class="close-icon"><i data-feather="x"></i></a>
+        <div class="modal-content">
+          <div class="modal-image">
+            <img src="img/products/1.jpg" alt="Product 1" />
+            <div class="modal-badge">
+              <span class="badge-hot">Hot!</span>
+            </div>
+          </div>
+          <div class="product-content">
+            <h3>Martabak Coklat Lava</h3>
+            <div class="modal-rating">
+              <div class="product-stars">
+                <i data-feather="star" class="star-full"></i>
+                <i data-feather="star" class="star-full"></i>
+                <i data-feather="star" class="star-full"></i>
+                <i data-feather="star" class="star-full"></i>
+                <i data-feather="star"></i>
+                <span class="rating-count">(128 reviews)</span>
+              </div>
+            </div>
+            <p class="modal-description">
+              Martabak spesial dengan lelehan coklat premium berkualitas tinggi.
+              Dibuat dengan bahan pilihan dan teknik khusus untuk menghasilkan
+              tekstur yang sempurna - renyah di luar, lembut di dalam, dengan
+              lelehan coklat yang melimpah di setiap gigitan.
+            </p>
+            <div class="modal-features">
+              <div class="feature">
+                <i data-feather="check"></i>
+                <span>Bahan premium import</span>
+              </div>
+              <div class="feature">
+                <i data-feather="clock"></i>
+                <span>Dibuat fresh setiap hari</span>
+              </div>
+              <div class="feature">
+                <i data-feather="truck"></i>
+                <span>Gratis ongkir area Bandung</span>
+              </div>
+            </div>
+            <div class="modal-price">
+              <div class="price-current">IDR 30K</div>
+              <div class="price-old">IDR 55K</div>
+              <div class="price-discount">-45%</div>
+            </div>
+            <div class="modal-quantity">
+              <button class="quantity-btn minus">
+                <i data-feather="minus"></i>
+              </button>
+              <input
+                type="number"
+                value="1"
+                min="1"
+                max="10"
+                class="quantity-input"
+              />
+              <button class="quantity-btn plus">
+                <i data-feather="plus"></i>
+              </button>
+            </div>
+            <div class="modal-actions">
+              <a href="#" class="btn btn-primary add-to-cart-modal">
+                <i data-feather="shopping-cart"></i>
+                <span>Tambah ke Keranjang</span>
+              </a>
+              <a href="#" class="btn btn-outline add-to-wishlist-modal">
+                <i data-feather="heart"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Modal Box Item Detail end -->
+
+    <!-- Video Modal -->
+    <div class="modal" id="video-modal">
+      <div class="modal-container video-container">
+        <a href="#" class="close-icon"><i data-feather="x"></i></a>
+        <div class="modal-content">
+          <div class="video-wrapper">
+            <iframe
+              src="https://www.youtube.com/embed/dQw4w9WgXcQ"
+              title="Martabak Manis Video"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+            >
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Feather Icons -->
+    <script>
+      feather.replace();
+    </script>
+
+    <!-- My Javascript -->
+    <script src="js/script.js"></script>
+  </body>
+</html>
